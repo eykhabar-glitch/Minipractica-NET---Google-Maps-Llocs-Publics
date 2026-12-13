@@ -1,0 +1,25 @@
+﻿# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+
+# .NET build files
+**/bin/
+**/obj/
+
+# IDE
+.idea/
+.vscode/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Test results and logs
+TestResults/
+*.trx
+*.log
