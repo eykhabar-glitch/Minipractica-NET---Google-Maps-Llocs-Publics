@@ -1,0 +1,100 @@
+@api = http://localhost:5080/api
+
+@llocId = 1
+@usuariId = 2
+
+### 1GET Funcionalitats
+GET {{api}}/funcionalitats
+
+### GET Llistat de llocs
+GET {{api}}/llocs?pagina=1&mida=20
+
+### GET Detall d'un lloc
+GET {{api}}/llocs/{{llocId}}
+
+### GET Zones
+GET {{api}}/zones
+
+### 5GET Ressenyes d'un lloc
+GET {{api}}/llocs/{{llocId}}/ressenyes?ordre=recents&pagina=1&mida=20
+
+### GET Usuaris
+GET {{api}}/usuaris
+
+
+### POST Ressenya correcta 201
+POST {{api}}/llocs/{{llocId}}/ressenyes
+Content-Type: application/json
+X-Usuari-Id: {{usuariId}}
+
+{
+  "neteja": 4,
+  "olor": 3,
+  "privacitat": 5,
+  "comentari": "Net i ben cuidat"
+}
+
+
+### POST Criteri fora de rang 400
+POST {{api}}/llocs/{{llocId}}/ressenyes
+Content-Type: application/json
+X-Usuari-Id: {{usuariId}}
+
+{
+  "neteja": 7,
+  "olor": 3,
+  "privacitat": 5,
+  "comentari": "Prova de validacio"
+}
+
+
+### POST Sense capçalera 401
+POST {{api}}/llocs/{{llocId}}/ressenyes
+Content-Type: application/json
+
+{
+  "neteja": 4,
+  "olor": 3,
+  "privacitat": 5,
+  "comentari": "Prova sense usuari"
+}
+
+
+### POST Lloc inexistent 404
+POST {{api}}/llocs/999/ressenyes
+Content-Type: application/json
+X-Usuari-Id: {{usuariId}}
+
+{
+  "neteja": 4,
+  "olor": 3,
+  "privacitat": 5,
+  "comentari": "Prova lloc inexistent"
+}
+
+
+### POST - Ressenya duplicada 409
+
+POST {{api}}/llocs/{{llocId}}/ressenyes
+Content-Type: application/json
+X-Usuari-Id: {{usuariId}}
+
+{
+  "neteja": 4,
+  "olor": 3,
+  "privacitat": 5,
+  "comentari": "Prova duplicada"
+}
+
+
+### POST El creador ressenya el seu propi lloc 403
+POST {{api}}/llocs/{{llocId}}/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 1
+
+{
+  "neteja": 4,
+  "olor": 3,
+  "privacitat": 5,
+  "comentari": "Prova creador"
+}
